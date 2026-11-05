@@ -5,6 +5,29 @@ let person = document.getElementById("person");
     for (let i = 1; i <= 1000; i++) {
         bahnen.push(0);
         }
+function zeigeBahnen() {
+    const nr = person.value;
+    const ergebnis = document.getElementById("ergebnis");
+    
+    person.value = "";
+
+    const res = await fetch("/api/abfrage", {      
+        method: "POST",                           
+        headers: { "Content-Type": "application/json" },    
+        body: JSON.stringify({ person: Number(nr) })
+    });
+    const antwort = await res.json();
+    if (res.ok) {
+        ergebnis.innerHTML = `Person ${nr} hat ${antwort.bahnen} Bahnen geschwommen.`;
+    } else {
+        ergebnis.innerHTML = `Fehler: ${antwort.error}`;
+    }
+}
+
+
+
+
+
 
 function getBahnen() {
     bahnen[person.value] += 1;
@@ -14,9 +37,17 @@ function getBahnen() {
     }
 
 
-function sendBahnen() {
-    fetch("/api/daten",{
+async function sendBahnen() {
+
+    const res = await fetch("/api/daten",{
         method:"post",
         headers:{"Content-Type": "application/json"},
         body: JSON.stringify({bahnen: bahnen})
-})}
+});
+bahnen.fill(0);
+const antwort = await res.json();
+console.log(antwort);
+document.getElementById("meldung").innerHTML = antwort.nachricht;
+
+
+}

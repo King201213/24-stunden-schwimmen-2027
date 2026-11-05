@@ -1,10 +1,16 @@
 import json
+import os
 import threading
 import webbrowser
 import time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
-zustand = {"name": "Johannes", "punkte": 42}
+lock = threading.Lock()      # verhindert, dass zwei Anfragen gleichzeitig die Datei schreiben
+
+# Datei anlegen, falls es sie noch nicht gibt (Schlüssel "1" bis "999", alle 0)
+if not os.path.exists("bahnen.json"):
+    with open("bahnen.json", "w", encoding="utf-8") as f:
+        json.dump({str(i): 0 for i in range(1, 1000)}, f, indent=2)
 
 class Handler(SimpleHTTPRequestHandler):
 
@@ -17,18 +23,23 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/api/daten":
-            self._json_response(zustand)
-        else:
-            super().do_GET()
+        super().do_GET()                     # nur normale Dateien (index.html, scrips.js)
 
     def do_POST(self):
         if self.path == "/api/daten":
             laenge = int(self.headers.get("Content-Length", 0))
             daten = json.loads(self.rfile.read(laenge))
-            print(daten)
-            zustand.update(daten)
-            self._json_response({"status": "ok", "zustand": zustand})
+            print({i: n for i, n in enumerate(daten["bahnen"]) if n})   # nur Stellen mit Wert
+
+            with lock:
+                with open("bahnen.json", "r", encoding="utf-8") as f:
+                    bahnen = json.load(f)
+                for i in range(999):
+                    bahnen[str(i+1)] += daten["bahnen"][i+1]
+                with open("bahnen.json", "w", encoding="utf-8") as f:
+                    json.dump(bahnen, f, indent=2)
+
+            self._json_response({"status": "ok", "nachricht": "Daten erhalten"})
         else:
             self.send_error(404, "Not Found")
 
