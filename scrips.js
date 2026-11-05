@@ -14,8 +14,9 @@ function getBahnen() {
     }
 
 
-
-function Moin() {
-    hallo.innerHTML = "Moin";
-
-}
+function sendBahnen() {
+    fetch("/api/daten",{
+        method:"post",
+        headers:{"Content-Type": "application/json"},
+        body: JSON.stringify({bahnen: bahnen})
+})}
