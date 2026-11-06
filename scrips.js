@@ -5,7 +5,7 @@ let person = document.getElementById("person");
     for (let i = 1; i <= 1000; i++) {
         bahnen.push(0);
         }
-function zeigeBahnen() {
+async function zeigeBahnen() {
     const nr = person.value;
     const ergebnis = document.getElementById("ergebnis");
     
@@ -18,9 +18,9 @@ function zeigeBahnen() {
     });
     const antwort = await res.json();
     if (res.ok) {
-        ergebnis.innerHTML = `Person ${nr} hat ${antwort.bahnen} Bahnen geschwommen.`;
+        ergebnis.innerHTML = "Person " + nr + " hat " + antwort.bahnen + " Bahnen geschwommen.";
     } else {
-        ergebnis.innerHTML = `Fehler: ${antwort.error}`;
+        ergebnis.innerHTML = "Fehler: " + antwort.fehler;
     }
 }
 
