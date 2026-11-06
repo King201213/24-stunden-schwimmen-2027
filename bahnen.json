@@ -1,6 +1,6 @@
 {
   "1": {
-    "bahnen": 2,
+    "bahnen": 7,
     "name": "",
     "gruppe": ""
   },
@@ -15,12 +15,12 @@
     "gruppe": ""
   },
   "4": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "5": {
-    "bahnen": 0,
+    "bahnen": 4,
     "name": "",
     "gruppe": ""
   },
@@ -30,12 +30,12 @@
     "gruppe": ""
   },
   "7": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "8": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -55,7 +55,7 @@
     "gruppe": ""
   },
   "12": {
-    "bahnen": 1,
+    "bahnen": 4,
     "name": "",
     "gruppe": ""
   },
@@ -70,7 +70,7 @@
     "gruppe": ""
   },
   "15": {
-    "bahnen": 1,
+    "bahnen": 7,
     "name": "",
     "gruppe": ""
   },
@@ -80,17 +80,17 @@
     "gruppe": ""
   },
   "17": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "18": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "19": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -110,7 +110,7 @@
     "gruppe": ""
   },
   "23": {
-    "bahnen": 0,
+    "bahnen": 3,
     "name": "",
     "gruppe": ""
   },
@@ -220,7 +220,7 @@
     "gruppe": ""
   },
   "45": {
-    "bahnen": 0,
+    "bahnen": 5,
     "name": "",
     "gruppe": ""
   },
@@ -245,7 +245,7 @@
     "gruppe": ""
   },
   "50": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -265,12 +265,12 @@
     "gruppe": ""
   },
   "54": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "55": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -385,7 +385,7 @@
     "gruppe": ""
   },
   "78": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -420,12 +420,12 @@
     "gruppe": ""
   },
   "85": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "86": {
-    "bahnen": 0,
+    "bahnen": 2,
     "name": "",
     "gruppe": ""
   },
@@ -435,12 +435,12 @@
     "gruppe": ""
   },
   "88": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
   "89": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -485,7 +485,7 @@
     "gruppe": ""
   },
   "98": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -535,7 +535,7 @@
     "gruppe": ""
   },
   "108": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -1060,7 +1060,7 @@
     "gruppe": ""
   },
   "213": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -1785,7 +1785,7 @@
     "gruppe": ""
   },
   "358": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -2530,7 +2530,7 @@
     "gruppe": ""
   },
   "507": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -2810,7 +2810,7 @@
     "gruppe": ""
   },
   "563": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -4255,7 +4255,7 @@
     "gruppe": ""
   },
   "852": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
@@ -4495,7 +4495,7 @@
     "gruppe": ""
   },
   "900": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
