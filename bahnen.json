@@ -1,7 +1,7 @@
 {
   "1": {
-    "bahnen": 3,
-    "name": "",
+    "bahnen": 7,
+    "name": "tom",
     "gruppe": ""
   },
   "2": {
@@ -20,7 +20,7 @@
     "gruppe": ""
   },
   "5": {
-    "bahnen": 0,
+    "bahnen": 3,
     "name": "",
     "gruppe": ""
   },
@@ -555,7 +555,7 @@
     "gruppe": ""
   },
   "112": {
-    "bahnen": 0,
+    "bahnen": 2,
     "name": "",
     "gruppe": ""
   },
@@ -4990,7 +4990,7 @@
     "gruppe": ""
   },
   "999": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   }

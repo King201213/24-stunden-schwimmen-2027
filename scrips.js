@@ -18,7 +18,7 @@ async function zeigeBahnen() {
     });
     const antwort = await res.json();
     if (res.ok) {
-        ergebnis.innerHTML = "Person " + nr + " hat " + antwort.bahnen + " Bahnen geschwommen.";
+        ergebnis.innerHTML = antwort.name +"hat startnummer:"+ nr + " hat " + antwort.bahnen + " Bahnen geschwommen.";
     } else {
         ergebnis.innerHTML = "Fehler: " + antwort.fehler;
     }
