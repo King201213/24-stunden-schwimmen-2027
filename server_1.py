@@ -1,3 +1,4 @@
+import socket
 import json
 import os
 import threading
@@ -38,7 +39,7 @@ class Handler(SimpleHTTPRequestHandler):
                 with open("bahnen.json", "r", encoding="utf-8") as f:
                     personen = json.load(f)
                 for i in range(999):
-                    personen[str(i + 1)]["bahnen"] += daten["bahnen"][i + 1]   # nur das Feld "bahnen" erhöhen
+                    personen[str(i+1)]["bahnen"] += daten["bahnen"][i]   # nur das Feld "bahnen" erhöhen
                 with open("bahnen.json", "w", encoding="utf-8") as f:
                     json.dump(personen, f, indent=2, ensure_ascii=False)
 
@@ -62,7 +63,14 @@ class Handler(SimpleHTTPRequestHandler):
 def run_server(port=8000):
     httpd = ThreadingHTTPServer(("", port), Handler)
     print(f"Server läuft auf http://localhost:{port}")
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.connect(("8.8.8.8", 80))
+        ip = sock.getsockname()[0]
+
+    print(f"Auf diesem PC: http://localhost:{port}")
+    print(f"Im selben WLAN: http://{ip}:{port}")
     httpd.serve_forever()
+    
 
 
 server_thread = threading.Thread(target=run_server, args=(8000,), daemon=True)
@@ -70,5 +78,6 @@ server_thread.start()
 
 time.sleep(1)
 webbrowser.open("http://localhost:8000/index.html")
+
 
 input("Drücke Enter, um das Programm zu beenden...\n")

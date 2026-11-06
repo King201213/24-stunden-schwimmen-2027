@@ -1,3 +1,4 @@
+
 const host = window.location.hostname;
 console.log(host);
 const bahnen = [];
@@ -5,7 +6,8 @@ let person = document.getElementById("person");
     for (let i = 1; i <= 1000; i++) {
         bahnen.push(0);
         }
-async function zeigeBahnen() {
+
+        async function zeigeBahnen() {
     const nr = person.value;
     const ergebnis = document.getElementById("ergebnis");
     
@@ -18,24 +20,21 @@ async function zeigeBahnen() {
     });
     const antwort = await res.json();
     if (res.ok) {
-        ergebnis.innerHTML = antwort.name +"hat startnummer:"+ nr + " hat " + antwort.bahnen + " Bahnen geschwommen.";
+        ergebnis.innerHTML = antwort.name +" hat startnummer:"+ nr + " hat " + antwort.bahnen + " Bahnen geschwommen.";
+        setTimeout(() => {
+            ergebnis.innerHTML = "";
+        }, 15000);
     } else {
         ergebnis.innerHTML = "Fehler: " + antwort.fehler;
     }
 }
 
-
-
-
-
-
 function getBahnen() {
-    bahnen[person.value] += 1;
-    hallo.innerHTML = bahnen;
+    bahnen[person.value - 1] += 1;
+    console.log(bahnen);
     person.value = "";
 
     }
-
 
 async function sendBahnen() {
 
@@ -47,7 +46,16 @@ async function sendBahnen() {
 bahnen.fill(0);
 const antwort = await res.json();
 console.log(antwort);
-document.getElementById("meldung").innerHTML = antwort.nachricht;
 
 
+
+}
+
+
+function taste(ziffer) {
+    person.value += ziffer;
+}
+
+function löschen() {
+    person.value = "";
 }

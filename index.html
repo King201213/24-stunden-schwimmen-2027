@@ -4,19 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-
+    <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
-    <a id="hallo">hallo</a>
-    <form onsubmit="getBahnen() , sendBahnen(); return false;">
-    <input type="number" id="person" inputmode="numeric" min="1" max="999" placeholder="Enter a number" required>
 
-    <button id="ok ">OK</button>
-    <button  type="button" onclick="zeigeBahnen()">Anzeigen</button>
-    <p id="meldung"></p>
-    <p id="ergebnis"></p>
     
+    <div class="tastenfeld">
+        <form onsubmit="getBahnen() , sendBahnen(); return false;">
+        <p  class="ergebnis" id="ergebnis"></p>
+        <input readonly class="eingabefeld" type="number" id="person" inputmode="numeric" min="1" max="999" placeholder="................" required>
+        
+        <button class="löschen" oneclick="löschen()">X</button>
+        <br>
+        <button type="button" onclick="taste('1')" class="zahl" id="eins">1</button>
+        <button type="button" onclick="taste('2')" class="zahl" id="zwei">2</button>
+        <button type="button" onclick="taste('3')" class="zahl" id="drei">3</button>
+        <br>
+        <button type="button" onclick="taste('4')" class="zahl" id="vier">4</button>
+        <button type="button" onclick="taste('5')" class="zahl" id="fünf">5</button>
+        <button type="button" onclick="taste('6')" class="zahl" id="sechs">6</button>
+        <br>
+        <button type="button" onclick="taste('7')" class="zahl" id="sieben">7</button>
+        <button type="button" onclick="taste('8')" class="zahl" id="acht">8</button>
+        <button type="button" onclick="taste('9')" class="zahl" id="neun">9</button>
+
+        <br>
+        <button  id="ok " class="zahl">!</button>
+        <button type="button" onclick="taste('0')" class="zahl" id="zero">0</button>
+        <button  class = "zahl"onclick="zeigeBahnen()">?</button>
+
+
+        
+ 
+
+        
+    </div>
     
     
     </form>
