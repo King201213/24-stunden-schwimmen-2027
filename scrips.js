@@ -2,7 +2,7 @@
 const host = window.location.hostname;
 console.log(host);
 const bahnen = [];
-if(host==="localhost"){
+if (host === "localhost" && !window.location.pathname.endsWith("/admin.html")) {
     window.location.replace("admin.html");
 
 
