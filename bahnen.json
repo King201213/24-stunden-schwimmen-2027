@@ -1,7 +1,7 @@
 {
   "1": {
-    "bahnen": 9,
-    "name": "",
+    "bahnen": 10,
+    "name": "afd",
     "gruppe": ""
   },
   "2": {
@@ -55,7 +55,7 @@
     "gruppe": ""
   },
   "12": {
-    "bahnen": 4,
+    "bahnen": 6,
     "name": "",
     "gruppe": ""
   },
@@ -395,7 +395,7 @@
     "gruppe": ""
   },
   "80": {
-    "bahnen": 0,
+    "bahnen": 1,
     "name": "",
     "gruppe": ""
   },
