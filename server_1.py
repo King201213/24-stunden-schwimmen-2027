@@ -1,24 +1,27 @@
 
-import socket
-import json
-import os
-import threading
-import webbrowser
-import time
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+import socket  # Importiert die Netzwerkfunktionen für die lokale IP-Ermittlung.
+import json  # Ermöglicht das Lesen und Schreiben von JSON-Dateien.
+import os  # Wird für Dateiprüfungen und Dateiverarbeitung benötigt.
+import threading  # Ermöglicht parallele Verarbeitung von HTTP-Anfragen.
+import webbrowser  # Öffnet die Seite im Standardbrowser.
+import time  # Wartet kurz, bevor der Browser geöffnet wird.
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler  # Baut den Webserver auf.
 
-lock = threading.Lock()      # verhindert, dass zwei Anfragen gleichzeitig die Datei schreiben
+lock = threading.Lock()  # Verhindert, dass zwei Threads gleichzeitig in die Datei schreiben.
 
-# Datei anlegen, falls es sie noch nicht gibt (Schlüssel "1" bis "999", je mit bahnen, name, gruppe)
-if not os.path.exists("bahnen.json"):
+if not os.path.exists("bahnen.json"):  # Erstellt die JSON-Datei, falls sie noch nicht existiert.
     with open("bahnen.json", "w", encoding="utf-8") as f:
-        json.dump({str(i): {"bahnen": 0, "name": "", "gruppe": ""} for i in range(1, 1000)},
-                  f, indent=2, ensure_ascii=False)
+        json.dump(  # Speichert die Standardstruktur mit 999 Einträgen.
+            {str(i): {"bahnen": 0, "name": "", "gruppe": ""} for i in range(1, 1000)},
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
 
 
-class Handler(SimpleHTTPRequestHandler):
+class Handler(SimpleHTTPRequestHandler):  # Verarbeitet HTTP-Anfragen wie Dateien und API-Calls.
 
-    def _json_response(self, daten, code=200):
+    def _json_response(self, daten, code=200):  # Sendet eine JSON-Antwort mit gegebenem HTTP-Status.
         body = json.dumps(daten).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -26,59 +29,57 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_GET(self):
-        super().do_GET()                     # nur normale Dateien (index.html, scrips.js)
+    def do_GET(self):  # Liefert normale Seiten und Dateien wie HTML, CSS und JS aus.
+        super().do_GET()
 
-    def do_POST(self):
-        laenge = int(self.headers.get("Content-Length", 0))
-        daten = json.loads(self.rfile.read(laenge))
+    def do_POST(self):  # Verarbeitet API-Requests für Datenabfrage und -speicherung.
+        laenge = int(self.headers.get("Content-Length", 0))  # Liest, wie viele Bytes im Request-Körper sind.
+        daten = json.loads(self.rfile.read(laenge))  # Konvertiert die JSON-Daten in ein Python-Objekt.
 
-        if self.path == "/api/daten":        # OK-Knopf: neue Bahnen addieren
-            print({i: n for i, n in enumerate(daten["bahnen"]) if n})   # nur Stellen mit Wert
+        if self.path == "/api/daten":  # Endpoint zum Hinzufügen neuer Bahnen.
+            print({i: n for i, n in enumerate(daten["bahnen"]) if n})  # Zeigt nur Einträge mit Wert > 0 in der Konsole an.
 
-            with lock:
+            with lock:  # Schützt den Dateizugriff vor gleichzeitigen Schreibvorgängen.
                 with open("bahnen.json", "r", encoding="utf-8") as f:
                     personen = json.load(f)
-                for i in range(999):
-                    personen[str(i+1)]["bahnen"] += daten["bahnen"][i]   # nur das Feld "bahnen" erhöhen
+                for i in range(999):  # Erhöht für jede Person den Wert im Feld "bahnen".
+                    personen[str(i + 1)]["bahnen"] += daten["bahnen"][i]
                 with open("bahnen.json", "w", encoding="utf-8") as f:
-                    json.dump(personen, f, indent=2, ensure_ascii=False)
+                    json.dump(personen, f, indent=2, ensure_ascii=False)  # Speichert die aktualisierten Daten wieder.
 
-            self._json_response({"status": "ok", "nachricht": "Daten erhalten"})
+            self._json_response({"status": "ok", "nachricht": "Daten erhalten"})  # Gibt Erfolg an den Client zurück.
 
-        elif self.path == "/api/abfrage":    # Anzeigen-Knopf: Daten einer Person nachschauen
-            nr = str(daten.get("person"))
-            with lock:
+        elif self.path == "/api/abfrage":  # Endpoint zum Abfragen der Daten einer Person.
+            nr = str(daten.get("person"))  # Wandelt die Personennummer in einen String um.
+            with lock:  # Schützt die Lesereihenfolge beim Zugriff auf die Datei.
                 with open("bahnen.json", "r", encoding="utf-8") as f:
                     personen = json.load(f)
 
-            if nr in personen:
-                self._json_response(personen[nr])      # alle Felder: bahnen, name, gruppe
+            if nr in personen:  # Prüft, ob die angefragte Person existiert.
+                self._json_response(personen[nr])  # Gibt die gespeicherten Daten der Person zurück.
             else:
-                self._json_response({"fehler": "Person nicht gefunden"}, code=404)
+                self._json_response({"fehler": "Person nicht gefunden"}, code=404)  # Fehlermeldung bei unbekannter Nummer.
 
         else:
-            self.send_error(404, "Not Found")
+            self.send_error(404, "Not Found")  # Standardantwort für unbekannte Endpunkte.
 
 
-def run_server(port=8000):
-    httpd = ThreadingHTTPServer(("", port), Handler)
-    print(f"Server läuft auf http://localhost:{port}")
+def run_server(port=8000):  # Startet den HTTP-Server auf dem angegebenen Port.
+    httpd = ThreadingHTTPServer(("", port), Handler)  # Erstellt den multithreaded Server.
+    print(f"Server läuft auf http://localhost:{port}")  # Gibt die lokale URL aus.
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.connect(("8.8.8.8", 80))
-        ip = sock.getsockname()[0]
+        ip = sock.getsockname()[0]  # Ermittelt die lokale IP im Netzwerk.
 
-    print(f"Auf diesem PC: http://localhost:{port}")
-    print(f"Im selben WLAN: http://{ip}:{port}")
-    httpd.serve_forever()
-    
+    print(f"Auf diesem PC: http://localhost:{port}")  # Ausgabe für den lokalen Zugriff.
+    print(f"Im selben WLAN: http://{ip}:{port}")  # Ausgabe für den Zugriff im selben Netzwerk.
+    httpd.serve_forever()  # Server läuft dauerhaft, bis das Programm beendet wird.
 
 
-server_thread = threading.Thread(target=run_server, args=(8000,), daemon=True)
+server_thread = threading.Thread(target=run_server, args=(8000,), daemon=True)  # Startet den Server im Hintergrund.
 server_thread.start()
 
-time.sleep(1)
-webbrowser.open("http://localhost:8000/index.html")
+time.sleep(1)  # Wartet kurz, damit der Server sicher gestartet ist.
+webbrowser.open("http://localhost:8000/index.html")  # Öffnet die Startseite automatisch im Browser.
 
-
-input("Drücke Enter, um das Programm zu beenden...\n")
+input("Drücke Enter, um das Programm zu beenden...\n")  # Warten auf Benutzer-Input, bevor das Programm endet.

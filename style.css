@@ -1,4 +1,4 @@
-.zahl{
+.zahl { /* Stil für die nummerierten Tasten im Eingabefeld. */
    font-size: 25vw;
    line-height: 0.7;
    margin: 0;
@@ -6,16 +6,14 @@
    color: black;
    background: transparent;
    border: none;
-
 }
 
-
-
-.tastenfeld {
+.tastenfeld { /* Container für die komplette Tastaturansicht. */
    text-align: center;
    margin-top: auto;
 }
-.eingabefeld {
+
+.eingabefeld { /* Darstellung des Eingabefeldes für die Startnummer. */
    font-size: 15vw;
    appearance: textfield;
    -moz-appearance: textfield;
@@ -23,24 +21,26 @@
 }
 
 .eingabefeld::-webkit-inner-spin-button,
-.eingabefeld::-webkit-outer-spin-button {
+.eingabefeld::-webkit-outer-spin-button { /* Entfernt die Standard-Spinner bei Zahleneingaben in Webkit-Browsern. */
    -webkit-appearance: none;
    margin: 0;
-
 }
-body {
+
+body { /* Grundlayout der Seite: voller Höhenbereich und vertikale Anordnung. */
    min-height: 90vh;
    display: flex;
-   flex-direction: column;}
-.ergebnis {
+   flex-direction: column;
+}
+
+.ergebnis { /* Stil für die Ergebnisanzeige nach einer Abfrage oder Speicherung. */
    font-size: 200%;
    text-align: center;
    margin-top: auto;
 }
-.löschen {
+
+.löschen { /* Stil für die Löschtaste. */
    font-size: 15vw;
    background: transparent;
    border: none;
    color: black;
-   
 }

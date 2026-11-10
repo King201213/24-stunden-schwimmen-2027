@@ -5,44 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
+    <div class="tastenfeld"> <!-- Hauptbereich mit den Zahlentasten und der Eingabe. -->
+        <form onsubmit="getBahnen() , sendBahnen(); return false;"> <!-- Verarbeitet die Eingabe beim Drücken von Enter. -->
+            <p class="ergebnis" id="ergebnis"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
+            <input readonly class="eingabefeld" type="number" id="person" inputmode="numeric" min="1" max="999" placeholder="................" required> <!-- Eingabefeld für die Startnummer. -->
 
-    
-    <div class="tastenfeld">
-        <form onsubmit="getBahnen() , sendBahnen(); return false;">
-        <p  class="ergebnis" id="ergebnis"></p>
-        <input readonly class="eingabefeld" type="number" id="person" inputmode="numeric" min="1" max="999" placeholder="................" required>
-        
-        <button class="löschen" oneclick="löschen()">X</button>
-        <br>
-        <a type="button" onclick="taste('1')" class="zahl" id="eins">1</a>
-        <a type="button" onclick="taste('2')" class="zahl" id="zwei">2</a>
-        <a type="button" onclick="taste('3')" class="zahl" id="drei">3</a>
-        <br>
-        <a type="button" onclick="taste('4')" class="zahl" id="vier">4</a>
-        <a type="button" onclick="taste('5')" class="zahl" id="fünf">5</a>
-        <a type="button" onclick="taste('6')" class="zahl" id="sechs">6</a>
-        <br>
-        <a type="button" onclick="taste('7')" class="zahl" id="sieben">7</a>
-        <a type="button" onclick="taste('8')" class="zahl" id="acht">8</a>
-        <a type="button" onclick="taste('9')" class="zahl" id="neun">9</a>
+            <button class="löschen" oneclick="löschen()">X</button> <!-- Schaltfläche zum Leeren der Eingabe. -->
+            <br>
 
-        <br>
-        <button  id="ok " class="zahl">!</button>
-        <button type="button" onclick="taste('0')" class="zahl" id="zero">0</button>
-        <button  class = "zahl"onclick="zeigeBahnen()">?</button>
+            <a type="button" onclick="taste('1')" class="zahl" id="eins">1</a> <!-- Ziffer 1 -->
+            <a type="button" onclick="taste('2')" class="zahl" id="zwei">2</a> <!-- Ziffer 2 -->
+            <a type="button" onclick="taste('3')" class="zahl" id="drei">3</a> <!-- Ziffer 3 -->
+            <br>
+            <a type="button" onclick="taste('4')" class="zahl" id="vier">4</a> <!-- Ziffer 4 -->
+            <a type="button" onclick="taste('5')" class="zahl" id="fünf">5</a> <!-- Ziffer 5 -->
+            <a type="button" onclick="taste('6')" class="zahl" id="sechs">6</a> <!-- Ziffer 6 -->
+            <br>
+            <a type="button" onclick="taste('7')" class="zahl" id="sieben">7</a> <!-- Ziffer 7 -->
+            <a type="button" onclick="taste('8')" class="zahl" id="acht">8</a> <!-- Ziffer 8 -->
+            <a type="button" onclick="taste('9')" class="zahl" id="neun">9</a> <!-- Ziffer 9 -->
 
-
-        
- 
-
-        
+            <br>
+            <button id="ok " class="zahl">!</button> <!-- Bestätigungsfunktion -->
+            <button type="button" onclick="taste('0')" class="zahl" id="zero">0</button> <!-- Ziffer 0 -->
+            <button class="zahl" onclick="zeigeBahnen()">?</button> <!-- Abfrage der gespeicherten Daten -->
+        </form>
     </div>
-    
-    
-    </form>
-    <script src="scrips.js"></script>
+
+    <script src="scrips.js"></script> <!-- Lädt das JavaScript für die Interaktion. -->
 </body>
 </html>

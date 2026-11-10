@@ -1,69 +1,59 @@
+const host = window.location.hostname; // Hostname des aktuellen Browsers, damit erkannt wird, ob die Seite lokal läuft.
+console.log(host); // Ausgabe des Hosts zur Fehlersuche im Browser.
 
-const host = window.location.hostname;
-console.log(host);
-const bahnen = [];
-if (host === "localhost" && !window.location.pathname.endsWith("/admin.html")) {
+const bahnen = []; // Array für alle möglichen Personeneinträge; darin stehen die gezählten Bahnen.
+if (host === "localhost" && !window.location.pathname.endsWith("/admin.html")) { // Leitet auf die Admin-Seite weiter, wenn nicht bereits dort.
     window.location.replace("admin.html");
-
-
-
 }
 
+let person = document.getElementById("person"); // Referenz auf das Eingabefeld für die Startnummer.
+for (let i = 1; i <= 1000; i++) { // Initialisiert das Array mit 0 Bahnen für alle möglichen Einträge.
+    bahnen.push(0);
+}
 
-let person = document.getElementById("person");
-    for (let i = 1; i <= 1000; i++) {
-        bahnen.push(0);
-        }
+async function zeigeBahnen() { // Ruft die Daten einer Person vom Server ab und zeigt sie an.
+    const nr = person.value; // Aktuell eingegebene Personennummer.
+    const ergebnis = document.getElementById("ergebnis"); // Bereich für Meldungen und Anzeigen.
 
-        async function zeigeBahnen() {
-    const nr = person.value;
-    const ergebnis = document.getElementById("ergebnis");
-    
-    person.value = "";
+    person.value = ""; // Eingabe nach der Abfrage sofort löschen.
 
-    const res = await fetch("/api/abfrage", {      
-        method: "POST",                           
-        headers: { "Content-Type": "application/json" },    
+    const res = await fetch("/api/abfrage", { // Sendet die Personennummer an den Server.      
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ person: Number(nr) })
     });
-    const antwort = await res.json();
-    if (res.ok) {
-        ergebnis.innerHTML = antwort.name +" hat startnummer:"+ nr + " hat " + antwort.bahnen + " Bahnen geschwommen.";
+    const antwort = await res.json(); // Liest die JSON-Antwort des Servers.
+    if (res.ok) { // Prüft, ob die Anfrage erfolgreich war.
+        ergebnis.innerHTML = antwort.name + " hat Startnummer: " + nr + " hat " + antwort.bahnen + " Bahnen geschwommen."; // Zeigt die Antwort auf der Seite an.
         setTimeout(() => {
-            ergebnis.innerHTML = "";
+            ergebnis.innerHTML = ""; // Blendet die Meldung nach 15 Sekunden wieder aus.
         }, 15000);
     } else {
-        ergebnis.innerHTML = "Fehler: " + antwort.fehler;
+        ergebnis.innerHTML = "Fehler: " + antwort.fehler; // Zeigt eine Fehlermeldung an.
     }
 }
 
-function getBahnen() {
-    bahnen[person.value - 1] += 1;
-    console.log(bahnen);
-    person.value = "";
-
-    }
-
-async function sendBahnen() {
-
-    const res = await fetch("/api/daten",{
-        method:"post",
-        headers:{"Content-Type": "application/json"},
-        body: JSON.stringify({bahnen: bahnen})
-});
-bahnen.fill(0);
-const antwort = await res.json();
-console.log(antwort);
-
-
-
+function getBahnen() { // Zählt eine Bahn für die aktuell eingegebene Person.
+    bahnen[person.value - 1] += 1; // Erhöht den Eintrag für die gewählte Person.
+    console.log(bahnen); // Gibt das Array zur Kontrolle in der Konsole aus.
+    person.value = ""; // Leert das Eingabefeld nach der Eingabe.
 }
 
+async function sendBahnen() { // Sendet die gezahlten Bahnen an den Server.
+    const res = await fetch("/api/daten", { // POST-Anfrage an den Server für die Datenspeicherung.
+        method: "post",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bahnen: bahnen })
+    });
+    bahnen.fill(0); // Setzt das Array nach dem Senden zurück.
+    const antwort = await res.json(); // Liest die Serverantwort.
+    console.log(antwort); // Ausgabe der Rückmeldung zur Kontrolle.
+}
 
-function taste(ziffer) {
+function taste(ziffer) { // Fügt eine Ziffer zur aktuellen Eingabe hinzu.
     person.value += ziffer;
 }
 
-function löschen() {
+function löschen() { // Leert das Eingabefeld.
     person.value = "";
 }
