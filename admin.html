@@ -31,9 +31,9 @@
     </div>    
     <div class="eingabefeld">
         <a class="Beschreibung">Bahnen Hinzufügen</a>
-        <form onsubmit="neue_bahn(); return false;">
-            <input class="input" id="" type="number" placeholder="Startnummer">
-            <input class="input" id="bahnenhinzufügen" type="number" placeholder="Anzahl der Bahnen">
+        <form onsubmit=" getBahnen_admin(); return false;"autocomplete="off">
+            <input class="input" id="person_admin" type="number" placeholder="Startnummer" required>
+            <input class="input" id="bahnenhinzufügen" type="number" placeholder="Anzahl der Bahnen" required>
             <button type="submit" hidden >Hinzufügen</button>
             <a class="input"  id="neue_bahnen_anzeigen"></a> <!-- Bereich für Meldungen und Ergebnisse. -->
      
@@ -42,7 +42,7 @@
     <div class="eingabefeld">
         <a class="Beschreibung">Personen entfernen:</a>
         <form onsubmit="Personen_entfernen(); return false;">
-            <input class="input" id="" type="number" placeholder="Startnummer eingeben">
+            <input class="input" id="entfernen" type="number" placeholder="Startnummer eingeben">
             <a class="input"  id="person_entfernt"></a> <!-- Bereich für Meldungen und Ergebnisse. -->
         
         </form>

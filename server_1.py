@@ -85,9 +85,6 @@ class Handler(SimpleHTTPRequestHandler):  # Verarbeitet HTTP-Anfragen wie Dateie
                 else:
                     self._json_response({"status": "ok", "nummer": nr, "name": name})
 
-
-
-
         else:
             self.send_error(404, "Not Found")  # Standardantwort für unbekannte Endpunkte.
 

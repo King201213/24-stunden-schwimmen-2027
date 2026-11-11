@@ -2,7 +2,7 @@ const host = window.location.hostname; // Hostname des aktuellen Browsers, damit
 console.log(host); // Ausgabe des Hosts zur Fehlersuche im Browser.
 
 const bahnen = []; // Array für alle möglichen Personeneinträge; darin stehen die gezählten Bahnen.
-if (host === "localhost" && !window.location.pathname.endsWith("/admin.html")) { // Leitet auf die Admin-Seite weiter, wenn nicht bereits dort.
+if (host === "localhost" && !window.location.pathname.endsWith("/admin.html")) {
     window.location.replace("admin.html");
 }
 
@@ -38,6 +38,25 @@ function getBahnen() { // Zählt eine Bahn für die aktuell eingegebene Person.
     console.log(bahnen); // Gibt das Array zur Kontrolle in der Konsole aus.
     person.value = ""; // Leert das Eingabefeld nach der Eingabe.
 }
+async function getBahnen_admin() {
+    const startnummer = Number(document.getElementById("person_admin").value);
+    const anzahl = Number(document.getElementById("bahnenhinzufügen").value);
+
+    if (!Number.isInteger(startnummer) || startnummer < 1 || startnummer > 999 ||
+        !Number.isInteger(anzahl) || anzahl < 1) {
+        return;
+    }
+
+    bahnen[startnummer - 1] += anzahl;
+    await sendBahnen();
+    document.getElementById("person_admin").value = "";
+    document.getElementById("bahnenhinzufügen").value = "";
+}
+
+
+
+
+
 
 async function sendBahnen() { // Sendet die gezahlten Bahnen an den Server.
     const res = await fetch("/api/daten", { // POST-Anfrage an den Server für die Datenspeicherung.
@@ -77,4 +96,15 @@ async function neue_person(){
     }
 
     
+}
+
+
+async function neue_bahn(){
+
+
+
+
+
+
+
 }
