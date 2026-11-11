@@ -18,7 +18,11 @@
 
 .Beschreibung{
     position: fixed;
-
-
+    line-height: 3;
 
 }
+
+body {
+    line-height: 3;
+}
+

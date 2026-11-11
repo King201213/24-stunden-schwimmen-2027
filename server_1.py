@@ -60,6 +60,34 @@ class Handler(SimpleHTTPRequestHandler):  # Verarbeitet HTTP-Anfragen wie Dateie
             else:
                 self._json_response({"fehler": "Person nicht gefunden"}, code=404)  # Fehlermeldung bei unbekannter Nummer.
 
+        elif self.path == "/api/neue_person":
+            name = str(daten.get("name", "")).strip()
+            gruppe = str(daten.get("gruppe", "")).strip()
+            if not name:
+                self._json_response({"fehler": "Name fehlt"}, code=400)
+            else:
+
+                with lock:
+                    with open("bahnen.json","r",encoding="utf-8") as f:
+                        personen = json.load(f)
+                    nr = None
+                    for i in range(1,1000):
+                        if personen[str(i)]["name"] == "":
+                            personen[str(i)]["name"] = name
+                            personen[str(i)]["gruppe"] = gruppe
+                            nr = i
+                            break
+                if nr is not None:
+                    with open("bahnen.json", "w", encoding="utf-8") as f:
+                        json.dump(personen, f, indent=2, ensure_ascii=False)
+                if nr is None:
+                    self._json_response({"fehler": "Keine freie Startnummer mehr"}, code=409)
+                else:
+                    self._json_response({"status": "ok", "nummer": nr, "name": name})
+
+
+
+
         else:
             self.send_error(404, "Not Found")  # Standardantwort für unbekannte Endpunkte.
 

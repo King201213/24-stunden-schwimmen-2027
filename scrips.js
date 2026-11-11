@@ -58,9 +58,23 @@ function löschen() { // Leert das Eingabefeld.
     person.value = "";
 }
 
-function neueperson(){
-
-
+async function neue_person(){
+    const neueperson = document.getElementById("neueperson");
+    const neuegruppe = document.getElementById("neuegruppe");
+    const anzeige = document.getElementById("neue_person_zeigen");
+    const res = await fetch("/api/neue_person", { // POST-Anfrage an den Server für die Datenspeicherung.
+        method: "post",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({name:neueperson.value,gruppe:neuegruppe.value})
+    });
+    const antwort = await res.json();
+        if (res.ok) {                       // Statuscode 200-299
+        anzeige.innerHTML = antwort.name + " hat Startnummer " + antwort.nummer;
+        neueperson.value = "";          // Felder leeren
+        neuegruppe.value = "";
+    } else {                            // 400 oder 409 vom Server
+        anzeige.innerHTML = "Fehler: " + antwort.fehler;
+    }
 
     
 }
