@@ -7,28 +7,28 @@
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-
-
-
-    <div class="eingabefeld">
-        <a class="Beschreibung">Personen abfragen:</a>
-        <form onsubmit="zeige_Bahnen(); return false;">
-            <input class="input" id="person" type="number" min="1" max="999" placeholder="Startnummer eingeben" required>
-            <a class="input"  id="ergebnis"></a> <!-- Bereich für Meldungen und Ergebnisse. -->
-            
-        </form>
-    </div>
-    
     <div class="eingabefeld">
         <a class="Beschreibung">Neue Personen Hinzufügen:</a>
-        <form onsubmit="neue_person(); return false;">
+        <form onsubmit="neue_person(); return false;"autocomplete="off">
             <input class="input" id="neueperson" type="text" placeholder="Name"required>
             <input class="input" id="neuegruppe" type="text" placeholder="Gruppe"required>
             <button type="submit" hidden >Hinzufügen</button>
             <a class="input"  id="neue_person_zeigen"></a> <!-- Bereich für Meldungen und Ergebnisse. -->
          
         </form>
-    </div>    
+    </div>
+
+
+    <div class="eingabefeld">
+        <a class="Beschreibung">Personen abfragen:</a>
+        <form onsubmit="zeige_Bahnen(); return false;"autocomplete="off">
+            <input class="input" id="person" type="number" min="1" max="999" placeholder="Startnummer eingeben" required>
+            <a class="input"  id="ergebnis"></a> <!-- Bereich für Meldungen und Ergebnisse. -->
+            
+        </form>
+    </div>
+    
+    
     <div class="eingabefeld">
         <a class="Beschreibung">Bahnen Hinzufügen</a>
         <form onsubmit=" getBahnen_admin(); return false;"autocomplete="off">
@@ -41,7 +41,7 @@
     </div>
     <div class="eingabefeld">
         <a class="Beschreibung">Personen entfernen:</a>
-        <form onsubmit="Personen_entfernen(); return false;">
+        <form onsubmit="Personen_entfernen(); return false;"autocomplete="off">
             <input class="input" id="entfernen" type="number" placeholder="Startnummer eingeben">
             <a class="input"  id="person_entfernt"></a> <!-- Bereich für Meldungen und Ergebnisse. -->
         
