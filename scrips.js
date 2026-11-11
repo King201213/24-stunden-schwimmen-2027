@@ -11,7 +11,7 @@ for (let i = 1; i <= 1000; i++) { // Initialisiert das Array mit 0 Bahnen für a
     bahnen.push(0);
 }
 
-async function zeigeBahnen() { // Ruft die Daten einer Person vom Server ab und zeigt sie an.
+async function zeige_Bahnen() { // Ruft die Daten einer Person vom Server ab und zeigt sie an.
     const nr = person.value; // Aktuell eingegebene Personennummer.
     const ergebnis = document.getElementById("ergebnis"); // Bereich für Meldungen und Anzeigen.
 
@@ -56,4 +56,11 @@ function taste(ziffer) { // Fügt eine Ziffer zur aktuellen Eingabe hinzu.
 
 function löschen() { // Leert das Eingabefeld.
     person.value = "";
+}
+
+function neueperson(){
+
+
+
+    
 }

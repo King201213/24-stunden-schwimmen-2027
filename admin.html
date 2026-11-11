@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+
+
+    <div>
+        <a>Personen abfragen:</a>
+        <form onsubmit="zeige_Bahnen(); return false;">
+            <input id="person" type="number" min="1" max="999" placeholder="Startnummer eingeben" required>
+            <p class="ergebnis" id="ergebnis"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
+
+        </form>
+    </div>
+    
+    <div>
+        <a>Neue Personen Hinzufügen:</a>
+        <form onsubmit="neue_person">
+            <input id="neueperson" type="number" placeholder="Name">
+            <input id="neuegruppe" type="number" placeholder="Gruppe">
+            <p class="ergebnis" id="neue_person_zeigen"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
+
+        </form>
+    </div>    
+    <div>
+        <a>Bahnen Hinzufügen</a>
+        <form onsubmit="neue_bahn">
+            <input id="person" type="number" placeholder="Startnummer">
+            <input id="bahnenhinzufügen" type="number" placeholder="Anzahl der Bahnen">
+            <p class="ergebnis" id="">neue_bahnen_anzeigen</p> <!-- Bereich für Meldungen und Ergebnisse. -->
+
+        </form>
+    </div>
+    <div>
+        <a>Personen entfernen:</a>
+        <form onsubmit="Personen_entfernen">
+            <input id="person" type="number" placeholder="Startnummer eingeben">
+            <p class="ergebnis" id="person_entfernt"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
+
+        </form>
+    </div>
+
+
+
+
+    <script src="scrips.js"></script> <!-- Lädt die Logik für die Interaktion. -->
+</body>
+</html>
