@@ -10,39 +10,39 @@
 
 
 
-    <div>
-        <a>Personen abfragen:</a>
+    <div class="eingabefeld">
+        <a class="Beschreibung">Personen abfragen:</a>
         <form onsubmit="zeige_Bahnen(); return false;">
-            <input id="person" type="number" min="1" max="999" placeholder="Startnummer eingeben" required>
+            <input class="input" id="person" type="number" min="1" max="999" placeholder="Startnummer eingeben" required>
             <p class="ergebnis" id="ergebnis"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
-
+            <button type="submit" hidden>Abfragen</button>
         </form>
     </div>
     
-    <div>
-        <a>Neue Personen Hinzufügen:</a>
-        <form onsubmit="neue_person">
-            <input id="neueperson" type="number" placeholder="Name">
-            <input id="neuegruppe" type="number" placeholder="Gruppe">
+    <div class="eingabefeld">
+        <a class="Beschreibung">Neue Personen Hinzufügen:</a>
+        <form onsubmit="neue_person(); return false;">
+            <input class="input" id="neueperson" type="number" placeholder="Name">
+            <input class="input" id="neuegruppe" type="number" placeholder="Gruppe">
             <p class="ergebnis" id="neue_person_zeigen"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
-
+            <button type="submit" hidden>Abfragen</button>
         </form>
     </div>    
-    <div>
-        <a>Bahnen Hinzufügen</a>
-        <form onsubmit="neue_bahn">
-            <input id="person" type="number" placeholder="Startnummer">
-            <input id="bahnenhinzufügen" type="number" placeholder="Anzahl der Bahnen">
+    <div class="eingabefeld">
+        <a class="Beschreibung">Bahnen Hinzufügen</a>
+        <form onsubmit="neue_bahn(); return false;">
+            <input class="input" id="person" type="number" placeholder="Startnummer">
+            <input class="input" id="bahnenhinzufügen" type="number" placeholder="Anzahl der Bahnen">
             <p class="ergebnis" id="neue_bahnen_anzeigen"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
-
+            <button type="submit" hidden>Abfragen</button>
         </form>
     </div>
-    <div>
-        <a>Personen entfernen:</a>
-        <form onsubmit="Personen_entfernen">
-            <input id="person" type="number" placeholder="Startnummer eingeben">
+    <div class="eingabefeld">
+        <a class="Beschreibung">Personen entfernen:</a>
+        <form onsubmit="Personen_entfernen(); return false;">
+            <input class="input" id="person" type="number" placeholder="Startnummer eingeben">
             <p class="ergebnis" id="person_entfernt"></p> <!-- Bereich für Meldungen und Ergebnisse. -->
-
+            <button type="submit" hidden>Abfragen</button>
         </form>
     </div>
 

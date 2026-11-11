@@ -1,0 +1,24 @@
+.input {
+   appearance: textfield;
+   -moz-appearance: textfield;
+    width: 150px;
+    position: relative;
+    left: 220px;
+
+
+}
+
+
+.eingabefeld {
+    display: flex;
+    flex-direction: row;
+
+
+}
+
+.Beschreibung{
+    position: fixed;
+
+
+
+}
