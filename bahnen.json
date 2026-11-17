@@ -1,18 +1,18 @@
 {
   "1": {
-    "bahnen": 21,
-    "name": "johannes",
-    "gruppe": "janssen"
+    "bahnen": "0",
+    "name": "",
+    "gruppe": ""
   },
   "2": {
-    "bahnen": 31,
-    "name": "papa",
-    "gruppe": "-"
+    "bahnen": 0,
+    "name": "b",
+    "gruppe": "b"
   },
   "3": {
     "bahnen": 0,
-    "name": "",
-    "gruppe": ""
+    "name": "b",
+    "gruppe": "b"
   },
   "4": {
     "bahnen": 0,
@@ -25,7 +25,7 @@
     "gruppe": ""
   },
   "6": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
@@ -45,7 +45,7 @@
     "gruppe": ""
   },
   "10": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
@@ -60,37 +60,37 @@
     "gruppe": ""
   },
   "13": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
   "14": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
   "15": {
-    "bahnen": 2,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
   "16": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
   "17": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
   "18": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
   "19": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },
@@ -600,7 +600,7 @@
     "gruppe": ""
   },
   "121": {
-    "bahnen": 1,
+    "bahnen": 0,
     "name": "",
     "gruppe": ""
   },

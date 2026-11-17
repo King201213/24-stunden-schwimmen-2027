@@ -99,7 +99,26 @@ async function neue_person(){
 }
 
 
-async function neue_bahn(){
+async function Personen_entfernen(){
+    const nr = entfernen.value; // Aktuell eingegebene Personennummer.
+    const ergebnis = document.getElementById("person_entfernt"); // Bereich für Meldungen und Anzeigen.
+
+    entfernen.value = ""; // Eingabe nach der Abfrage sofort löschen.
+
+    const res = await fetch("/api/person_entfernen", { // Sendet die Personennummer an den Server.      
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ person: Number(nr) })
+    });
+    const antwort = await res.json(); // Liest die JSON-Antwort des Servers.
+    if (res.ok) { // Prüft, ob die Anfrage erfolgreich war.
+        ergebnis.innerHTML = antwort.name + " hat Startnummer: " + nr + " hat " + antwort.bahnen + " Bahnen geschwommen."; // Zeigt die Antwort auf der Seite an.
+        setTimeout(() => {
+            ergebnis.innerHTML = ""; // Blendet die Meldung nach 15 Sekunden wieder aus.
+        }, 15000);
+    } else {
+        ergebnis.innerHTML = "Fehler: " + antwort.fehler; // Zeigt eine Fehlermeldung an.
+    }
 
 
 

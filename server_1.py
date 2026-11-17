@@ -84,6 +84,21 @@ class Handler(SimpleHTTPRequestHandler):  # Verarbeitet HTTP-Anfragen wie Dateie
                     self._json_response({"fehler": "Keine freie Startnummer mehr"}, code=409)
                 else:
                     self._json_response({"status": "ok", "nummer": nr, "name": name})
+        elif self.path == "/api/person_entfernen":  # Endpoint zum Abfragen der Daten einer Person.
+            nr = str(daten.get("person"))  # Wandelt die Personennummer in einen String um.
+            with lock:  # Schützt die Lesereihenfolge beim Zugriff auf die Datei.
+                with open("bahnen.json", "r", encoding="utf-8") as f:
+                    personen = json.load(f)
+
+            if nr in personen:  # Prüft, ob die angefragte Person existiert.
+                self._json_response(personen[nr])  # Gibt die gespeicherten Daten der Person zurück.
+                personen[nr]["name"] = ""
+                personen[nr]["gruppe"] = ""
+                personen[nr]["bahnen"] = "0"
+            else:
+                self._json_response({"fehler": "Person nicht gefunden"}, code=404)  # Fehlermeldung bei unbekannter Nummer.
+            with open("bahnen.json", "w", encoding="utf-8") as f:
+                json.dump(personen, f, indent=2, ensure_ascii=False)
 
         else:
             self.send_error(404, "Not Found")  # Standardantwort für unbekannte Endpunkte.
