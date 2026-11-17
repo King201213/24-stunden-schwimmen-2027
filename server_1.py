@@ -94,7 +94,7 @@ class Handler(SimpleHTTPRequestHandler):  # Verarbeitet HTTP-Anfragen wie Dateie
                 self._json_response(personen[nr])  # Gibt die gespeicherten Daten der Person zurück.
                 personen[nr]["name"] = ""
                 personen[nr]["gruppe"] = ""
-                personen[nr]["bahnen"] = "0"
+                personen[nr]["bahnen"] = 0
             else:
                 self._json_response({"fehler": "Person nicht gefunden"}, code=404)  # Fehlermeldung bei unbekannter Nummer.
             with open("bahnen.json", "w", encoding="utf-8") as f:
